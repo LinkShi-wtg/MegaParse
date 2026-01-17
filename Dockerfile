@@ -3,7 +3,7 @@ FROM python:3.11.10-slim-bullseye
 WORKDIR /app
 
 # Install runtime dependencies
-RUN apt-get update && apt-get upgrade && apt-get install -y \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     libgeos-dev \
     libcurl4-openssl-dev \
     libssl-dev \
