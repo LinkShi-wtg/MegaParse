@@ -12,6 +12,7 @@ from langchain_community.document_loaders import PlaywrightURLLoader
 from langchain_openai import AzureChatOpenAI, ChatOpenAI
 from llama_parse.utils import Language
 from megaparse_sdk.schema.document import Document
+from megaparse_sdk.schema.extensions import FileExtension
 from megaparse_sdk.schema.parser_config import (
     ParseFileConfig,
     ParserType,
@@ -176,7 +177,11 @@ async def parse_file(
 
         if not file.filename:
             raise HTTPFileNotFound("No filename provided")
-        _, extension = os.path.splitext(file.filename)
+        _, extension_str = os.path.splitext(file.filename)
+        try:
+            extension = FileExtension(extension_str)
+        except ValueError:
+            raise HTTPException(status_code=400, detail=f"Unsupported file extension: {extension_str}")
         file_bytes = await file.read()
 
         # MegaParseVision requires a file path, so save to temp file
